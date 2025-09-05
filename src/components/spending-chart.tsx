@@ -14,6 +14,17 @@ interface SpendingChartProps {
   categories: Category[];
 }
 
+const formatCurrency = (value: number | string) => {
+  const amount = typeof value === 'string' ? Number(value) : value;
+  return new Intl.NumberFormat('en-IN', {
+    style: 'currency',
+    currency: 'INR',
+    minimumFractionDigits: 0,
+    maximumFractionDigits: 0,
+  }).format(amount);
+};
+
+
 export function SpendingChart({ expenses, categories }: SpendingChartProps) {
   const { chartData, chartConfig } = useMemo(() => {
     const spendingByCategory: { [key: string]: number } = {};
@@ -52,14 +63,14 @@ export function SpendingChart({ expenses, categories }: SpendingChartProps) {
           axisLine={false}
         />
          <YAxis
-          tickFormatter={(value) => `$${value}`}
+          tickFormatter={formatCurrency}
           tickLine={false}
           axisLine={false}
-          width={40}
+          width={80}
         />
         <Tooltip
           cursor={false}
-          content={<ChartTooltipContent formatter={(value) => `$${Number(value).toFixed(2)}`} />}
+          content={<ChartTooltipContent formatter={formatCurrency} />}
         />
         <Bar dataKey="amount" radius={4} />
       </BarChart>
